@@ -1,0 +1,286 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Noman Azhar — NeoWave Music</title>
+<meta name="description" content="Noman Azhar • Official futuristic music hub — albums, 90s classics, merch, gift cards & more.">
+<style>
+  :root{
+    --brand:#6df3ff;
+    --accent:#ff5bd1;
+    --ink:#e9f5ff;
+    --muted:#b6c6d6;
+    --glass:rgba(255,255,255,.08);
+    --glass-strong:rgba(255,255,255,.14);
+    --shadow:0 10px 30px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.06);
+    --radius:18px;
+    --bg-image:url("images/img1.jpg");
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1200px 800px at 10% -10%, rgba(255,91,209,.35), transparent 60%),
+      radial-gradient(1200px 800px at 110% 10%, rgba(109,243,255,.35), transparent 60%),
+      linear-gradient(135deg,#0b0f1a 0%,#0a0814 100%);
+    overflow-x:hidden;
+  }
+
+  .hero::before{
+    content:"";
+    position:fixed;
+    inset:-10vmax;
+    z-index:-2;
+    background-image:var(--bg-image);
+    background-size:cover;
+    background-position:center;
+    opacity:.20;
+    filter:contrast(110%) saturate(110%) blur(1px);
+  }
+
+  .nav{
+    position:sticky;top:0;z-index:20;
+    backdrop-filter:blur(10px);
+    background:linear-gradient(180deg,rgba(10,12,24,.8),rgba(10,12,24,.35));
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .nav .wrap{max-width:1200px;margin:auto;display:flex;align-items:center;gap:18px;padding:14px 22px}
+  .logo{font-weight:800;letter-spacing:.5px}
+  .logo b{color:var(--brand)}
+  .nav a{color:var(--muted);text-decoration:none;font-weight:600}
+  .nav a:hover{color:var(--ink)}
+  .spacer{flex:1}
+  .cart-badge{display:inline-grid;place-items:center;background:var(--accent);color:#0b0f1a;
+    width:24px;height:24px;border-radius:999px;font-size:.8rem;margin-left:8px;font-weight:800}
+
+  .hero{
+    min-height:76vh;display:grid;place-items:center;text-align:center;padding:8vmin 2rem;
+  }
+  .hero .panel{
+    background:linear-gradient(160deg,var(--glass-strong),rgba(255,255,255,.06));
+    border:1px solid rgba(255,255,255,.14);
+    border-radius:clamp(14px,2vw,var(--radius));
+    padding:clamp(22px,4vmin,48px);
+    box-shadow:var(--shadow);
+    max-width:980px;
+  }
+  .kicker{color:var(--muted);text-transform:uppercase;letter-spacing:.22em;font-size:.8rem}
+  h1{margin:.35em 0 .2em;font-size:clamp(2rem,4.4vw,4rem);line-height:1.05}
+  h1 .glow{
+    background:linear-gradient(90deg,var(--brand),var(--accent));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    text-shadow:0 0 22px rgba(109,243,255,.25),0 0 28px rgba(255,91,209,.22);
+  }
+  .lead{color:var(--muted);max-width:62ch;margin:0 auto 1.25rem}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:10px}
+  .btn{
+    padding:.9rem 1.2rem;border-radius:14px;border:1px solid rgba(255,255,255,.24);
+    background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.02));
+    color:var(--ink);text-decoration:none;font-weight:700;box-shadow:var(--shadow);
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn.primary{
+    border-color:transparent;
+    background:linear-gradient(90deg,var(--brand),var(--accent));
+    color:#0b0f1a;
+  }
+
+  section{max-width:1200px;margin:8vmin auto;padding:0 22px}
+  .section-title{font-size:clamp(1.6rem,2.6vw,2.2rem);margin:0 0 .8rem;}
+  .sub{color:var(--muted);margin-top:-4px}
+
+  .grid{display:grid;gap:18px}
+  @media (min-width:740px){.grid.cols-3{grid-template-columns:repeat(3,1fr)}}
+  .card{
+    background:var(--glass);
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+  }
+  .thumb{aspect-ratio:16/9;background:#111 url("images/img2.jpg") center/cover no-repeat}
+  .pad{padding:16px}
+  .meta{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.9rem}
+  .tracklist{margin:.6rem 0 0;padding-left:18px}
+  .tracklist li{margin:.25rem 0}
+  .pill{
+    display:inline-block;padding:.35rem .6rem;border-radius:999px;font-size:.8rem;
+    border:1px solid rgba(255,255,255,.18);color:var(--muted)
+  }
+
+  .product{display:flex;flex-direction:column}
+  .price{font-weight:900;font-size:1.25rem;margin:.4rem 0}
+  .buy{display:flex;gap:10px;margin-top:auto}
+  .buy .btn{flex:1;text-align:center}
+
+  footer{padding:40px 22px;margin-top:7vmin;color:var(--muted);text-align:center;border-top:1px solid rgba(255,255,255,.1)}
+  .tiny{font-size:.85rem}
+
+  .floaty{animation:float 6s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <div class="logo">NeoWave <b>Music</b></div>
+    <a href="#albums">Albums</a>
+    <a href="#merch">Merch</a>
+    <a href="#gifts">Gift Cards</a>
+    <a href="#shirts">Shirts</a>
+    <div class="spacer"></div>
+    <a href="#cart" id="cartLink">Cart <span class="cart-badge" id="cartCount">0</span></a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="panel floaty">
+    <div class="kicker">Official Site</div>
+    <h1><span class="glow">Noman Azhar</span> — timeless sound, future vibe</h1>
+    <p class="lead">Explore curated <strong>1990s classic men’s tracks</strong>, futuristic releases, and limited-run merch. Crafted for the world’s most curious listeners.</p>
+    <div class="cta">
+      <a class="btn primary" href="#albums">Listen to Albums</a>
+      <a class="btn" href="#merch">Shop the Collection</a>
+    </div>
+  </div>
+</header>
+
+<section id="albums">
+  <h2 class="section-title">’90s Classics — Curated by Noman Azhar</h2>
+  <p class="sub">A tribute set featuring iconic male artists of the 1990s.</p>
+
+  <div class="grid cols-3" style="margin-top:16px">
+    <article class="card">
+      <div class="thumb" style="background-image:url('images/img2.jpg')"></div>
+      <div class="pad">
+        <div class="meta"><span class="pill">Album</span><span>Neon 90s • Vol. 1</span></div>
+        <ol class="tracklist">
+          <li>Nirvana — Smells Like Teen Spirit (1991)</li>
+          <li>Oasis — Wonderwall (1995)</li>
+          <li>Bryan Adams — (Everything I Do) I Do It for You (1991)</li>
+          <li>George Michael — Freedom! ’90 (1990)</li>
+          <li>Bon Jovi — Always (1994)</li>
+        </ol>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="thumb" style="background-image:url('images/img3.jpg')"></div>
+      <div class="pad">
+        <div class="meta"><span class="pill">Album</span><span>Neon 90s • Vol. 2</span></div>
+        <ol class="tracklist">
+          <li>Backstreet Boys — I Want It That Way (1999)</li>
+          <li>Ricky Martin — Livin’ la Vida Loca (1999)</li>
+          <li>U2 — One (1991)</li>
+          <li>Seal — Kiss from a Rose (1994)</li>
+          <li>R.E.M. — Losing My Religion (1991)</li>
+        </ol>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="thumb" style="background-image:url('images/img4.jpg')"></div>
+      <div class="pad">
+        <div class="meta"><span class="pill">EP</span><span>Alt Waves</span></div>
+        <ol class="tracklist">
+          <li>Radiohead — High and Dry (1995)</li>
+          <li>Soundgarden — Black Hole Sun (1994)</li>
+          <li>Oasis — Don’t Look Back in Anger (1996)</li>
+          <li>Live — Lightning Crashes (1994)</li>
+        </ol>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="merch">
+  <h2 class="section-title">Merch — Limited Drops</h2>
+  <p class="sub">Premium, minimal, built for everyday. Ships worldwide.</p>
+
+  <div class="grid cols-3" style="margin-top:16px">
+    <article class="card product">
+      <div class="thumb" style="background-image:url('images/img5.jpg')"></div>
+      <div class="pad">
+        <h3>NeoWave Hoodie — Obsidian</h3>
+        <p class="price">$79</p>
+        <p class="note">Ultra-soft 400 gsm fleece, tonal embroidery.</p>
+        <div class="buy">
+          <a class="btn primary" href="#" data-add="NeoWave Hoodie — Obsidian">Add to Cart</a>
+          <a class="btn" href="#">Details</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card product" id="gifts">
+      <div class="thumb" style="background-image:url('images/img6.jpg')"></div>
+      <div class="pad">
+        <h3>Digital Gift Card</h3>
+        <p class="price">$25 • $50 • $100</p>
+        <p class="note">Instant email delivery. Redeemable on all items.</p>
+        <div class="buy">
+          <a class="btn primary" href="#" data-add="Digital Gift Card">Add to Cart</a>
+          <a class="btn" href="#">Send</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card product" id="shirts">
+      <div class="thumb" style="background-image:url('images/img7.jpg')"></div>
+      <div class="pad">
+        <h3>Signature Tee — Arctic</h3>
+        <p class="price">$35</p>
+        <p class="note">Heavyweight cotton. Future-retro chest print.</p>
+        <div class="buy">
+          <a class="btn primary" href="#" data-add="Signature Tee — Arctic">Add to Cart</a>
+          <a class="btn" href="#">Size Guide</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section>
+  <div class="card" style="padding:22px">
+    <h2 class="section-title" style="margin-bottom:4px">Stay in the loop</h2>
+    <p class="sub">Early access to drops, playlists, and shows.</p>
+    <form onsubmit="event.preventDefault();alert('Thanks! You’re on the list.');">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+        <input type="email" required placeholder="you@example.com"
+          style="flex:1;min-width:220px;padding:14px;border-radius:12px;
+                 border:1px solid rgba(255,255,255,.2);
+                 background:rgba(255,255,255,.06);color:var(--ink)">
+        <button class="btn primary" type="submit">Subscribe</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="tiny">© <span id="year"></span> Noman Azhar — NeoWave Music. All rights reserved.</div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const cart = new Map();
+  const countEl = document.getElementById('cartCount');
+  function updateCartBadge(){let c=0;cart.forEach(q=>c+=q);countEl.textContent=c;}
+  document.querySelectorAll('[data-add]').forEach(btn=>{
+    btn.addEventListener('click',e=>{
+      e.preventDefault();
+      const item=btn.getAttribute('data-add');
+      cart.set(item,(cart.get(item)||0)+1);
+      updateCartBadge();
+      btn.textContent='Added ✓';
+      setTimeout(()=>btn.textContent='Add to Cart',900);
+    });
+  });
+</script>
+</body>
+</html>
